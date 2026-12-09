@@ -1,0 +1,21 @@
+name: Deploy Chawilung Khua to Firebase Hosting
+
+on:
+push:
+branches:
+- main
+
+jobs:
+deploy_live:
+runs-on: ubuntu-latest
+steps:
+- name: Checkout Code
+uses: actions/checkout@v4
+
+  - name: Deploy to Firebase Hosting
+    uses: FirebaseExtended/action-hosting-deploy@v0
+    with:
+      repoToken: '${{ secrets.GITHUB_TOKEN }}'
+      firebaseToken: '${{ secrets.FIREBASE_TOKEN }}'
+      channelId: live
+      projectId: chawilung-khua

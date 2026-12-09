@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chawilung Khua - Khawtlang Website & Thlahtu Chhuina</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
   <meta name="description" content="Chawilung Khua Official Community Website - Khawtlang Zual Ko, Hriattirna, Chawilung Khaw History & Document, Chhungkaw Thlahtu Chhuina, Khaw Map leh Mizo AI Doctor & Kut Hnathawktute Rawnna." />
   <meta name="keywords" content="Chawilung, Chawilung Khua, Chawilung Mizoram, Chawilung YMA, Chawilung VC, Mizoram Village, Chawilung History" />
   <meta name="author" content="Chawilung Khawtlang" />
@@ -181,7 +182,7 @@
     <p id="toast-msg" class="text-sm font-medium"></p>
   </div>
 
-  <!-- MAIN CONTENT CONTAINER (FLUID ACROSS ALL SCREEN SIZES) -->
+  <!-- MAIN CONTENT CONTAINER -->
   <main class="fluid-container py-6 sm:py-8 xl:py-10">
 
     <!-- ==================== SECTION 1: HOME PAGE ==================== -->
@@ -244,7 +245,7 @@
         </div>
       </div>
 
-      <!-- ==================== SPOTLIGHT: ZUAL KO & KHAWTLANG HRIATTIRNA POSTERS ==================== -->
+      <!-- SPOTLIGHT: ZUAL KO & KHAWTLANG HRIATTIRNA POSTERS -->
       <div class="space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-4">
           <div>
@@ -380,12 +381,18 @@
             <h2 class="font-serif text-2xl sm:text-3xl font-bold text-amber-100">Mizo AI Rawnna Hmunpui</h2>
             <p class="text-emerald-100 text-sm mt-1">Mizo tawng felfai taka chhang thei — Damdawi lam leh Kut hnathawktute (Thlai, Thei Huan & Ran Vulh) mithiam.</p>
           </div>
-          <div class="flex flex-wrap bg-emerald-950/80 p-1.5 rounded-2xl border border-emerald-700/70 w-fit gap-1">
-            <button id="btn-mode-doctor" onclick="setAiMode('doctor')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-goldAccent text-stone-950 shadow transition flex items-center gap-2">
-              <span>🩺 AI Doctor (Damdawi Lam)</span>
-            </button>
-            <button id="btn-mode-farmer" onclick="setAiMode('farmer')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-emerald-100 hover:text-white transition flex items-center gap-2">
-              <span>🌾 AI Kut Hnathawktute (Thlai & Huan)</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap bg-emerald-950/80 p-1.5 rounded-2xl border border-emerald-700/70 w-fit gap-1">
+              <button id="btn-mode-doctor" onclick="setAiMode('doctor')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-goldAccent text-stone-950 shadow transition flex items-center gap-2">
+                <span>🩺 AI Doctor (Damdawi Lam)</span>
+              </button>
+              <button id="btn-mode-farmer" onclick="setAiMode('farmer')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-emerald-100 hover:text-white transition flex items-center gap-2">
+                <span>🌾 AI Kut Hnathawktute (Thlai & Huan)</span>
+              </button>
+            </div>
+            <!-- Super Admin Only AI Key Setup Button -->
+            <button onclick="openAiKeyModal()" id="ai-key-status-btn" class="superadmin-only hidden bg-white/15 hover:bg-white/25 border border-amber-300/60 text-amber-200 text-xs font-bold px-3.5 py-2.5 rounded-2xl transition flex items-center gap-1.5" title="Super Admin Only: Google AI Studio (AIzaSy...) Key Dahna">
+              <span>🔑 AI Key Dahna</span>
             </button>
           </div>
         </div>
@@ -684,7 +691,7 @@
       <div id="full-leaders-container" class="space-y-10"></div>
     </section>
 
-    <!-- ==================== SECTION 6: ADMIN POSTER STUDIO (ZUAL KO & HRIATTIRNA) ==================== -->
+    <!-- ==================== SECTION 6: ADMIN POSTER STUDIO ==================== -->
     <section id="tab-studio" class="hidden space-y-8">
       <div class="bg-forestDeep text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
@@ -939,7 +946,7 @@
       </div>
     </section>
 
-    <!-- ==================== SECTION 7: ACCOUNT APPROVAL & ROLE MANAGEMENT (SUPER ADMIN & ADMIN) ==================== -->
+    <!-- ==================== SECTION 7: ACCOUNT APPROVAL & ROLE MANAGEMENT ==================== -->
     <section id="tab-approvals" class="hidden space-y-8">
       <div class="bg-forestDeep text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
@@ -955,7 +962,6 @@
         </div>
       </div>
 
-      <!-- Super Admin Only: Pending Khawtlang Admin Requests -->
       <div id="superadmin-approval-box" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-terracotta/50 space-y-4">
         <div class="flex items-center justify-between border-b border-stone-200 pb-3">
           <div>
@@ -967,7 +973,6 @@
         <div id="pending-admins-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
       </div>
 
-      <!-- Super Admin & Approved Khawtlang Admins: Pending User / In Neitu Requests -->
       <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-stone-200 space-y-4">
         <div class="flex items-center justify-between border-b border-stone-200 pb-3">
           <div>
@@ -979,7 +984,6 @@
         <div id="pending-users-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
       </div>
 
-      <!-- Active Approved Accounts Management (Demote Admin / Delete Account) -->
       <div class="bg-creamSoft rounded-3xl p-6 sm:p-8 border border-stone-200 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-300/70 pb-3">
           <div>
@@ -1025,7 +1029,39 @@
 
   <!-- ==================== MODALS ==================== -->
 
-  <!-- 1. Production Auth Modal (Login & Account Application with Approval Workflow) -->
+  <!-- 0. AI Key Setup Modal (Super Admin Only) -->
+  <div id="ai-key-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-stone-200">
+      <div class="puan-border-thin"></div>
+      <div class="p-6 sm:p-7 space-y-4">
+        <div class="flex justify-between items-center">
+          <div>
+            <span class="text-[11px] font-bold uppercase text-terracotta">👑 Super Admin Control</span>
+            <h3 class="font-serif text-xl font-bold text-forestDeep">🔑 AI Doctor & Kut Hnathawktu Key</h3>
+          </div>
+          <button onclick="closeModal('ai-key-modal')" class="text-2xl text-stone-400 hover:text-stone-700">&times;</button>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 p-3.5 rounded-2xl text-xs text-amber-950 space-y-1.5 leading-relaxed">
+          <p><strong>1.</strong> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="underline font-bold text-terracotta">aistudio.google.com/apikey</a> ah lut la <strong>"Create API key"</strong> hmet rawh.</p>
+          <p><strong>2.</strong> <strong><code>AIzaSy...</code></strong> a intan key kha copy la a hnuaiah hian paste rawh.</p>
+          <p><strong>3.</strong> Super Admin-in vawi 1 i save rualin Firestore Cloud-ah a in-save ang a, <strong>khawtlang mipui zawng zawng phone-ah button hmu ve miah lovin a nung nghal vek ang!</strong></p>
+        </div>
+
+        <form onsubmit="saveCustomGeminiKey(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Gemini API Key (AIzaSy...) *</label>
+            <input type="text" id="custom-gemini-key-input" required placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-mono" />
+          </div>
+          <button type="submit" class="w-full bg-forestDeep hover:bg-emerald-900 text-white font-bold py-3 rounded-xl shadow text-sm">
+            💾 Save & Mipui Zawng Zawng Tan Tinung Rawh
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. Production Auth Modal -->
   <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-stone-200 my-8">
       <div class="puan-border-thin"></div>
@@ -1146,7 +1182,7 @@
     </div>
   </div>
 
-  <!-- 2. Admin Content Modal (Add & Edit History, Documents & Events) -->
+  <!-- 2. Admin Content Modal -->
   <div id="admin-content-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-4 my-8 max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-stone-200 pb-3">
@@ -1479,6 +1515,15 @@
     function setupRealtimeListeners() {
       if (!db || !firebaseUser) return;
 
+      // Sync AI Key from Firestore automatically for all villagers/users
+      onSnapshot(doc(db, 'system_settings', 'ai_config'), (snap) => {
+        if (snap.exists() && snap.data()?.geminiApiKey) {
+          window.cloudGeminiApiKey = snap.data().geminiApiKey;
+          localStorage.setItem('chawilung_gemini_key', snap.data().geminiApiKey);
+          window.updateAiKeyBadge();
+        }
+      }, () => {});
+
       const accountsCol = collection(db, 'accounts');
       onSnapshot(accountsCol, (snapshot) => {
         const cloudAccounts = [];
@@ -1645,6 +1690,62 @@
 
     function isPrivilegedAdmin(user) {
       return user && (user.role === 'superadmin' || user.role === 'admin') && user.status === 'approved';
+    }
+
+    // ==================== AI KEY MANAGEMENT (SUPER ADMIN ONLY UI, AUTO-SYNC FOR ALL USERS) ====================
+    window.cloudGeminiApiKey = '';
+
+    function getActiveGeminiKey() {
+      const saved = (window.cloudGeminiApiKey || localStorage.getItem('chawilung_gemini_key') || '').trim();
+      if (saved.startsWith('AIza')) return saved;
+      return '';
+    }
+
+    window.updateAiKeyBadge = function() {
+      const btn = document.getElementById('ai-key-status-btn');
+      if (!btn) return;
+      const isSuper = currentUser && currentUser.role === 'superadmin';
+      if (!isSuper) {
+        btn.classList.add('hidden');
+        return;
+      }
+      btn.classList.remove('hidden');
+      const key = getActiveGeminiKey();
+      if (key) {
+        btn.innerHTML = '<span>✅ AI Key Nung (Super Admin)</span>';
+        btn.className = 'superadmin-only bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-300/60 text-emerald-200 text-xs font-bold px-3.5 py-2.5 rounded-2xl transition flex items-center gap-1.5';
+      } else {
+        btn.innerHTML = '<span>🔑 AI Key Dahna (Super Admin)</span>';
+        btn.className = 'superadmin-only bg-rose-500/30 hover:bg-rose-500/45 border border-amber-300/80 text-amber-200 text-xs font-bold px-3.5 py-2.5 rounded-2xl transition flex items-center gap-1.5 animate-pulse';
+      }
+    };
+
+    function openAiKeyModal() {
+      if (!currentUser || currentUser.role !== 'superadmin') {
+        showToast('Super Admin tan chauh a hman theih e!', '🔒');
+        return;
+      }
+      document.getElementById('custom-gemini-key-input').value = getActiveGeminiKey();
+      document.getElementById('ai-key-modal').classList.remove('hidden');
+    }
+
+    async function saveCustomGeminiKey(e) {
+      e.preventDefault();
+      if (!currentUser || currentUser.role !== 'superadmin') return;
+      const rawKey = document.getElementById('custom-gemini-key-input').value.trim();
+      if (!rawKey.startsWith('AIza')) {
+        showToast('Google AI Studio atanga lak "AIzaSy..." key chauh a thawk e!', '⚠️');
+        return;
+      }
+      localStorage.setItem('chawilung_gemini_key', rawKey);
+      window.cloudGeminiApiKey = rawKey;
+      window.updateAiKeyBadge();
+      await window.persistDocToCloud('system_settings', 'ai_config', {
+        geminiApiKey: rawKey,
+        updatedAt: Date.now()
+      });
+      closeModal('ai-key-modal');
+      showToast('AI Key save fel a ni ta! Khawtlang mipui zawng zawng phone-ah a nung nghal vek e.', '✅');
     }
 
     // ==================== GLOBAL APP STATE ====================
@@ -1964,6 +2065,7 @@
     }
 
     function refreshAllAdminViews() {
+      window.updateAiKeyBadge();
       window.renderApprovalCenter();
       window.renderFamilies();
       window.renderPublishedPosters();
@@ -1999,6 +2101,12 @@
       const canAdmin = isPrivilegedAdmin(userObj);
       document.querySelectorAll('.admin-only').forEach(el => {
         if (canAdmin) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+
+      const isSuper = userObj.role === 'superadmin';
+      document.querySelectorAll('.superadmin-only').forEach(el => {
+        if (isSuper) el.classList.remove('hidden');
         else el.classList.add('hidden');
       });
 
@@ -2334,6 +2442,7 @@
       badge.classList.add('hidden');
       badge.classList.remove('flex');
       document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.superadmin-only').forEach(el => el.classList.add('hidden'));
       switchTab('home');
       refreshAllAdminViews();
       showToast('Account atangin i chhuak fel ta.', '👋');
@@ -3402,13 +3511,17 @@ CRITICAL RULES:
     }
 
     async function callGeminiWithBackoff(parts, systemInstruction) {
-      const apiKey = "AQ.Ab8RN6KY4iGLghnHrG6a837aYKB5Hecvq4cPhQo6s948-wPGIA";
+      const apiKey = getActiveGeminiKey();
+      const isSuper = currentUser && currentUser.role === 'superadmin';
 
-      if (!apiKey || (!apiKey.startsWith('AIza') && !apiKey.startsWith('AQ.'))) {
-        return '**⚠️ Gemini API Key Dah A Ngai:**\n\n`index.html` chhunga `callGeminiWithBackoff` function-ah Google AI Studio (`aistudio.google.com/apikey`) atanga lak API key kha dah rawh le.';
+      if (!apiKey || !apiKey.startsWith('AIza')) {
+        if (isSuper) {
+          return '**⚠️ Super Admin Hriattirna:**\n\nA chung dinglama **"🔑 AI Key Dahna (Super Admin)"** button kha hmet la, aistudio.google.com/apikey atanga lak **AIzaSy...** key kha vawi 1 paste la save rawh. I save rualin khawtlang mipui zawng zawng phone-ah a nung nghal vek ang.';
+        }
+        return '**⏳ AI Rawnna Inenkawl Mek A Ni:**\n\nTunah hian Chawilung AI Server setup / update mek a ni a, khawngaihin nakin deuhah lo zawh nawn leh rawh le.';
       }
 
-      const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-3.5-flash-lite'];
+      const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
       const payload = {
         contents: [{ role: 'user', parts }],
         systemInstruction: { parts: [{ text: systemInstruction }] }
@@ -3430,7 +3543,7 @@ CRITICAL RULES:
               const errJson = await response.json().catch(() => ({}));
               const apiMsg = errJson?.error?.message || `HTTP ${response.status}`;
               lastErrorDetail = `${response.status}: ${apiMsg}`;
-              if ([400, 403, 404, 503].includes(response.status)) {
+              if ([400, 401, 403, 404, 503].includes(response.status)) {
                 break;
               }
               throw new Error(lastErrorDetail);
@@ -3446,7 +3559,10 @@ CRITICAL RULES:
         }
       }
 
-      return `**⚠️ AI Server Buai Lawk (${lastErrorDetail}):**\n\nKhawngaihin second tlem te hnuah thawn nawn leh chhin teh (Google AI server a tawt lawk a ni).`;
+      if (isSuper) {
+        return `**⚠️ AI Server Error (${lastErrorDetail}):**\n\nSuper Admin: **"🔑 AI Key Dahna"** atangin i AIzaSy... API Key a dik em enfiah la, second tlem te hnuah thawn nawn leh chhin teh.`;
+      }
+      return '**⚠️ AI Server Buai Lawk:**\n\nTunah hian AI server a buai deuh a, khawngaihin second tlem te hnuah i zawhna kha thawn nawn leh rawh le.';
     }
 
     // ==================== CHHUNGKAW INTHLAHCHHAWNDAN & IN UPLOAD ====================
@@ -3848,6 +3964,7 @@ CRITICAL RULES:
     // ==================== INITIALIZE APP ON LOAD ====================
     window.addEventListener('DOMContentLoaded', () => {
       loadLocalAccounts();
+      window.updateAiKeyBadge();
       window.rebuildLocationsFromFamilies();
       window.renderPublishedPosters();
       window.renderHistory();
