@@ -39,10 +39,21 @@
     }
   </script>
   <style>
+    html {
+      font-size: clamp(14px, 0.25vw + 13px, 18px);
+    }
     body {
       background-color: #FAF8F3;
       color: #1c1917;
       overflow-x: hidden;
+    }
+    .fluid-container {
+      width: 100%;
+      max-width: 1760px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: clamp(1rem, 2.5vw, 3rem);
+      padding-right: clamp(1rem, 2.5vw, 3rem);
     }
     .puan-border {
       height: 10px;
@@ -94,39 +105,39 @@
 
   <!-- Navigation Header -->
   <header class="bg-forestDeep/95 backdrop-blur-md text-white shadow-lg sticky top-[10px] z-40 border-b border-emerald-800/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
+    <div class="fluid-container">
+      <div class="flex justify-between items-center h-16 xl:h-20">
         <!-- Brand -->
         <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-goldAccent to-terracotta flex items-center justify-center shadow-md border border-amber-300/40">
+          <div class="w-10 h-10 xl:w-11 xl:h-11 rounded-xl bg-gradient-to-br from-goldAccent to-terracotta flex items-center justify-center shadow-md border border-amber-300/40">
             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
             </svg>
           </div>
           <div>
-            <h1 class="font-serif font-bold text-lg sm:text-xl tracking-wide text-amber-100 leading-tight">CHAWILUNG KHUA</h1>
+            <h1 class="font-serif font-bold text-lg sm:text-xl xl:text-2xl tracking-wide text-amber-100 leading-tight">CHAWILUNG KHUA</h1>
             <p class="text-[11px] text-emerald-200 tracking-wider uppercase flex items-center gap-1.5">
               <span>Mizoram</span>
-              <span id="sync-status-dot" class="inline-block w-2 h-2 rounded-full bg-emerald-400" title="Firebase Connected"></span>
+              <span id="sync-status-dot" class="inline-block w-2 h-2 rounded-full bg-amber-400" title="Checking Firebase Connection..."></span>
             </p>
           </div>
         </div>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center space-x-1">
-          <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium bg-emerald-900 text-amber-200 transition">Home</button>
-          <button onclick="switchTab('history')" id="nav-history" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-emerald-900/70 transition">History & Document</button>
-          <button onclick="switchTab('ai')" id="nav-ai" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-emerald-900/70 transition flex items-center gap-1.5">
+        <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2">
+          <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-3 xl:px-4 py-2 rounded-lg text-sm font-medium bg-emerald-900 text-amber-200 transition">Home</button>
+          <button onclick="switchTab('history')" id="nav-history" class="nav-btn px-3 xl:px-4 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-emerald-900/70 transition">History & Document</button>
+          <button onclick="switchTab('ai')" id="nav-ai" class="nav-btn px-3 xl:px-4 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-emerald-900/70 transition flex items-center gap-1.5">
             <span>AI Doctor & Kut Hnathawktu</span>
             <span class="px-1.5 py-0.5 text-[10px] bg-goldAccent text-stone-950 font-bold rounded-full">AI</span>
           </button>
-          <button onclick="switchTab('family')" id="nav-family" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-emerald-900/70 transition">Chhungkua & Thlahtu</button>
-          <button onclick="switchTab('map')" id="nav-map" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-emerald-900/70 transition">Khaw Map & Fanna</button>
-          <button onclick="switchTab('leaders')" id="nav-leaders" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-emerald-900/70 transition">Hruaitute</button>
-          <button onclick="switchTab('studio')" id="nav-studio" class="admin-only hidden nav-btn px-3 py-2 rounded-lg text-sm font-bold bg-terracotta text-white hover:bg-orange-700 transition flex items-center gap-1.5">
+          <button onclick="switchTab('family')" id="nav-family" class="nav-btn px-3 xl:px-4 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-emerald-900/70 transition">Chhungkua & Thlahtu</button>
+          <button onclick="switchTab('map')" id="nav-map" class="nav-btn px-3 xl:px-4 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-emerald-900/70 transition">Khaw Map & Fanna</button>
+          <button onclick="switchTab('leaders')" id="nav-leaders" class="nav-btn px-3 xl:px-4 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-emerald-900/70 transition">Hruaitute</button>
+          <button onclick="switchTab('studio')" id="nav-studio" class="admin-only hidden nav-btn px-3 xl:px-4 py-2 rounded-lg text-sm font-bold bg-terracotta text-white hover:bg-orange-700 transition flex items-center gap-1.5">
             <span>🎨 Poster Studio</span>
           </button>
-          <button onclick="switchTab('approvals')" id="nav-approvals" class="admin-only hidden nav-btn px-3 py-2 rounded-lg text-sm font-bold bg-amber-500 text-stone-950 hover:bg-amber-400 transition flex items-center gap-1.5">
+          <button onclick="switchTab('approvals')" id="nav-approvals" class="admin-only hidden nav-btn px-3 xl:px-4 py-2 rounded-lg text-sm font-bold bg-amber-500 text-stone-950 hover:bg-amber-400 transition flex items-center gap-1.5">
             <span>🛡️ Accounts</span>
             <span id="pending-count-badge" class="hidden px-1.5 py-0.5 text-[10px] bg-rose-600 text-white font-extrabold rounded-full">0</span>
           </button>
@@ -136,7 +147,7 @@
         <div class="flex items-center gap-2">
           <div id="user-badge-area" class="hidden items-center gap-2 bg-emerald-950/90 border border-emerald-700/70 px-3 py-1.5 rounded-full">
             <span id="user-role-pill" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-goldAccent text-stone-950">Admin</span>
-            <span id="user-display-name" class="text-xs font-medium text-white max-w-[110px] truncate">Super Admin</span>
+            <span id="user-display-name" class="text-xs font-medium text-white max-w-[130px] truncate">Super Admin</span>
             <button onclick="logoutUser()" class="text-xs text-rose-300 hover:text-rose-200 ml-1 underline">Logout</button>
           </div>
           <button id="login-trigger-btn" onclick="openAuthModal('login')" class="bg-gradient-to-r from-goldAccent to-terracotta hover:from-amber-500 hover:to-orange-600 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow transition flex items-center gap-1.5">
@@ -170,20 +181,20 @@
     <p id="toast-msg" class="text-sm font-medium"></p>
   </div>
 
-  <!-- MAIN CONTENT CONTAINER -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+  <!-- MAIN CONTENT CONTAINER (FLUID ACROSS ALL SCREEN SIZES) -->
+  <main class="fluid-container py-6 sm:py-8 xl:py-10">
 
     <!-- ==================== SECTION 1: HOME PAGE ==================== -->
     <section id="tab-home" class="space-y-12">
       
       <!-- Hero Section -->
       <div class="relative rounded-3xl overflow-hidden shadow-2xl bg-forestDeep text-white">
-        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80"
-             onerror="this.src='https://placehold.co/1600x700/143628/FAF8F3?text=Chawilung+Khua+Mizoram'"
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2000&q=80"
+             onerror="this.src='https://placehold.co/2000x800/143628/FAF8F3?text=Chawilung+Khua+Mizoram'"
              alt="Chawilung Khua Tlang leh Phai"
-             class="w-full h-[430px] sm:h-[470px] object-cover opacity-40" />
+             class="w-full h-[430px] sm:h-[470px] xl:h-[540px] object-cover opacity-40" />
         <div class="absolute inset-0 bg-gradient-to-t from-forestDeep via-forestDeep/70 to-transparent"></div>
-        <div class="absolute inset-0 flex flex-col justify-end p-6 sm:p-12">
+        <div class="absolute inset-0 flex flex-col justify-end p-6 sm:p-10 xl:p-14">
           <div class="flex flex-wrap items-center gap-2 mb-4">
             <span class="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400/40 backdrop-blur-sm text-amber-200 text-xs font-semibold px-3.5 py-1.5 rounded-full">
               🌿 Zo Tlangram Mawi • Chawilung Khua Official Portal
@@ -195,39 +206,39 @@
               🛡️ Account Management & Approvals →
             </button>
           </div>
-          <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-white tracking-tight max-w-3xl leading-tight">
+          <h2 class="font-serif text-3xl sm:text-5xl xl:text-6xl font-extrabold text-white tracking-tight max-w-4xl leading-tight">
             Chawilung Khua-ah Kan Lo Lawm A Che!
           </h2>
-          <p class="mt-3 text-emerald-100 text-sm sm:text-lg max-w-2xl leading-relaxed">
+          <p class="mt-3 text-emerald-100 text-sm sm:text-lg xl:text-xl max-w-3xl leading-relaxed">
             Zual Ko leh khawtlang hriattirna thar ber te, chhungkaw inthlahchhawndan, mahni in leh a vel thlalak upload-na leh Mizo AI Doctor & Kut Hnathawktute rawnna hmunpui.
           </p>
           
           <!-- Quick Feature Shortcuts -->
-          <div class="mt-6 grid grid-cols-2 sm:grid-cols-5 gap-3 max-w-5xl">
-            <button onclick="openAiWithMode('doctor')" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 p-3.5 rounded-2xl text-left transition group">
+          <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 xl:gap-4 w-full">
+            <button onclick="openAiWithMode('doctor')" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 p-3.5 xl:p-4 rounded-2xl text-left transition group">
               <div class="text-2xl mb-1">🩺</div>
-              <div class="font-bold text-sm text-amber-200 group-hover:text-white">AI Doctor Rawnna</div>
-              <div class="text-[11px] text-emerald-100">Natna & damdawi hrilhfiahna</div>
+              <div class="font-bold text-sm xl:text-base text-amber-200 group-hover:text-white">AI Doctor Rawnna</div>
+              <div class="text-[11px] xl:text-xs text-emerald-100">Natna & damdawi hrilhfiahna</div>
             </button>
-            <button onclick="openAiWithMode('farmer')" class="bg-emerald-500/25 hover:bg-emerald-500/35 backdrop-blur-md border border-amber-300/50 p-3.5 rounded-2xl text-left transition group">
+            <button onclick="openAiWithMode('farmer')" class="bg-emerald-500/25 hover:bg-emerald-500/35 backdrop-blur-md border border-amber-300/50 p-3.5 xl:p-4 rounded-2xl text-left transition group">
               <div class="text-2xl mb-1">🌾</div>
-              <div class="font-bold text-sm text-amber-200 group-hover:text-white">AI Kut Hnathawktute</div>
-              <div class="text-[11px] text-emerald-100">Thlai, thei huan & thlalak enna</div>
+              <div class="font-bold text-sm xl:text-base text-amber-200 group-hover:text-white">AI Kut Hnathawktute</div>
+              <div class="text-[11px] xl:text-xs text-emerald-100">Thlai, thei huan & thlalak enna</div>
             </button>
-            <button onclick="switchTab('family')" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 p-3.5 rounded-2xl text-left transition group">
+            <button onclick="switchTab('family')" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 p-3.5 xl:p-4 rounded-2xl text-left transition group">
               <div class="text-2xl mb-1">🌳</div>
-              <div class="font-bold text-sm text-amber-200 group-hover:text-white">Thlahtu & Chhungkua</div>
-              <div class="text-[11px] text-emerald-100">Inthlahchhawndan & thlalak</div>
+              <div class="font-bold text-sm xl:text-base text-amber-200 group-hover:text-white">Thlahtu & Chhungkua</div>
+              <div class="text-[11px] xl:text-xs text-emerald-100">Inthlahchhawndan & thlalak</div>
             </button>
-            <button onclick="switchTab('map')" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 p-3.5 rounded-2xl text-left transition group">
+            <button onclick="switchTab('map')" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 p-3.5 xl:p-4 rounded-2xl text-left transition group">
               <div class="text-2xl mb-1">🗺️</div>
-              <div class="font-bold text-sm text-amber-200 group-hover:text-white">Khaw Map & In Enna</div>
-              <div class="text-[11px] text-emerald-100">In leh a vel & kawtthler</div>
+              <div class="font-bold text-sm xl:text-base text-amber-200 group-hover:text-white">Khaw Map & In Enna</div>
+              <div class="text-[11px] xl:text-xs text-emerald-100">In leh a vel & kawtthler</div>
             </button>
-            <button onclick="openFamilyFormModal()" class="col-span-2 sm:col-span-1 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 p-3.5 rounded-2xl text-left transition group">
+            <button onclick="openFamilyFormModal()" class="col-span-2 sm:col-span-1 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 p-3.5 xl:p-4 rounded-2xl text-left transition group">
               <div class="text-2xl mb-1">📸</div>
-              <div class="font-bold text-sm text-amber-200 group-hover:text-white">In & Chhungkaw Dahna</div>
-              <div class="text-[11px] text-emerald-100">In neitu & Admin upload</div>
+              <div class="font-bold text-sm xl:text-base text-amber-200 group-hover:text-white">In & Chhungkaw Dahna</div>
+              <div class="text-[11px] xl:text-xs text-emerald-100">In neitu & Admin upload</div>
             </button>
           </div>
         </div>
@@ -250,43 +261,43 @@
           </div>
         </div>
 
-        <div id="published-posters-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+        <div id="published-posters-grid" class="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-6"></div>
       </div>
 
       <!-- Village Stats Strip -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200/80 flex items-center gap-4">
-          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-forestDeep flex items-center justify-center text-2xl">🏘️</div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 xl:gap-6">
+        <div class="bg-white rounded-2xl p-5 xl:p-6 shadow-sm border border-stone-200/80 flex items-center gap-4">
+          <div class="w-12 h-12 xl:w-14 xl:h-14 rounded-xl bg-emerald-100 text-forestDeep flex items-center justify-center text-2xl">🏘️</div>
           <div>
-            <div class="text-2xl font-extrabold text-forestDeep" id="stat-houses">342</div>
-            <div class="text-xs text-stone-500 font-medium">In Ding Zat</div>
+            <div class="text-2xl xl:text-3xl font-extrabold text-forestDeep" id="stat-houses">342</div>
+            <div class="text-xs xl:text-sm text-stone-500 font-medium">In Ding Zat</div>
           </div>
         </div>
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200/80 flex items-center gap-4">
-          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl">👨‍👩‍👧‍👦</div>
+        <div class="bg-white rounded-2xl p-5 xl:p-6 shadow-sm border border-stone-200/80 flex items-center gap-4">
+          <div class="w-12 h-12 xl:w-14 xl:h-14 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl">👨‍👩‍👧‍👦</div>
           <div>
-            <div class="text-2xl font-extrabold text-forestDeep" id="stat-families-count">2</div>
-            <div class="text-xs text-stone-500 font-medium">Chhungkaw Inziak Lut</div>
+            <div class="text-2xl xl:text-3xl font-extrabold text-forestDeep" id="stat-families-count">2</div>
+            <div class="text-xs xl:text-sm text-stone-500 font-medium">Chhungkaw Inziak Lut</div>
           </div>
         </div>
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200/80 flex items-center gap-4">
-          <div class="w-12 h-12 rounded-xl bg-orange-100 text-terracotta flex items-center justify-center text-2xl">🏛️</div>
+        <div class="bg-white rounded-2xl p-5 xl:p-6 shadow-sm border border-stone-200/80 flex items-center gap-4">
+          <div class="w-12 h-12 xl:w-14 xl:h-14 rounded-xl bg-orange-100 text-terracotta flex items-center justify-center text-2xl">🏛️</div>
           <div>
-            <div class="text-2xl font-extrabold text-forestDeep">5</div>
-            <div class="text-xs text-stone-500 font-medium">Veng Hmingthang</div>
+            <div class="text-2xl xl:text-3xl font-extrabold text-forestDeep">5</div>
+            <div class="text-xs xl:text-sm text-stone-500 font-medium">Veng Hmingthang</div>
           </div>
         </div>
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200/80 flex items-center gap-4">
-          <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center text-2xl">📜</div>
+        <div class="bg-white rounded-2xl p-5 xl:p-6 shadow-sm border border-stone-200/80 flex items-center gap-4">
+          <div class="w-12 h-12 xl:w-14 xl:h-14 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center text-2xl">📜</div>
           <div>
-            <div class="text-2xl font-extrabold text-forestDeep">1904</div>
-            <div class="text-xs text-stone-500 font-medium">Khua Lo Din Kum</div>
+            <div class="text-2xl xl:text-3xl font-extrabold text-forestDeep">1904</div>
+            <div class="text-xs xl:text-sm text-stone-500 font-medium">Khua Lo Din Kum</div>
           </div>
         </div>
       </div>
 
       <!-- Khuaa Event Awm Thin Te -->
-      <div class="bg-creamSoft rounded-3xl p-6 sm:p-8 border border-amber-200/70 space-y-6">
+      <div class="bg-creamSoft rounded-3xl p-6 sm:p-8 xl:p-10 border border-amber-200/70 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-widest text-amber-800">Khawtlang Hunpui & Programme</span>
@@ -297,7 +308,7 @@
           </button>
         </div>
 
-        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
       </div>
 
       <!-- Home Preview of Khawtlang Hruaitute -->
@@ -327,7 +338,7 @@
           <button onclick="filterHomeLeaders('SU', this)" class="leader-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">Student Union</button>
         </div>
 
-        <div id="home-leaders-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        <div id="home-leaders-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-5"></div>
       </div>
 
     </section>
@@ -357,7 +368,7 @@
         </select>
       </div>
 
-      <div id="history-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      <div id="history-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
     </section>
 
     <!-- ==================== SECTION 2: AI DOCTOR & AI KUT HNATHAWKTUTE ==================== -->
@@ -398,8 +409,8 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3">
-          <div class="bg-creamSoft p-5 border-b lg:border-b-0 lg:border-r border-stone-200 space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-4 xl:col-span-3 bg-creamSoft p-5 border-b lg:border-b-0 lg:border-r border-stone-200 space-y-4">
             <h4 id="quick-prompts-heading" class="font-bold text-sm text-forestDeep uppercase tracking-wider">Zawhna Zawt Awlsam (Quick Prompts)</h4>
             <div id="quick-prompts-list" class="space-y-2"></div>
 
@@ -411,8 +422,8 @@
             </div>
           </div>
 
-          <div class="lg:col-span-2 flex flex-col h-[580px]">
-            <div id="ai-chat-messages" class="flex-1 p-5 overflow-y-auto space-y-4 bg-stone-50/50"></div>
+          <div class="lg:col-span-8 xl:col-span-9 flex flex-col h-[580px] xl:h-[650px]">
+            <div id="ai-chat-messages" class="flex-1 p-5 sm:p-6 overflow-y-auto space-y-4 bg-stone-50/50"></div>
 
             <div id="ai-image-preview-bar" class="hidden px-5 py-2.5 bg-emerald-50 border-t border-emerald-200 flex items-center justify-between">
               <div class="flex items-center gap-3">
@@ -484,7 +495,7 @@
         <div id="lineage-diagram" class="flex flex-col items-center space-y-5 py-4 overflow-x-auto"></div>
       </div>
 
-      <div id="families-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="families-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
     </section>
 
     <!-- ==================== SECTION 4: KHAW MAP & IN LEH A VEL ENNA ==================== -->
@@ -514,8 +525,8 @@
         <button onclick="jumpToVeng('Field Veng')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-forestDeep hover:text-white text-xs font-semibold border border-stone-300 transition">Field & School Veng</button>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bg-[#0f291e] rounded-3xl p-4 sm:p-6 shadow-xl border border-emerald-800 relative overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-8">
+        <div class="lg:col-span-7 xl:col-span-8 bg-[#0f291e] rounded-3xl p-4 sm:p-6 shadow-xl border border-emerald-800 relative overflow-hidden">
           <div class="flex items-center justify-between text-white mb-3">
             <span class="text-xs font-bold uppercase tracking-wider text-amber-300">🗺️ CHAWILUNG KHAW MAP (23.4577°N, 92.8070°E • 1,051M)</span>
             <span class="text-[11px] text-emerald-200" id="map-pin-count-label">In leh Hmun 14</span>
@@ -604,7 +615,7 @@
           </p>
         </div>
 
-        <div class="lg:col-span-5 bg-white rounded-3xl shadow-xl border border-stone-200 overflow-hidden flex flex-col">
+        <div class="lg:col-span-5 xl:col-span-4 bg-white rounded-3xl shadow-xl border border-stone-200 overflow-hidden flex flex-col">
           <div class="bg-stone-900 text-white px-5 py-3.5 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -616,7 +627,7 @@
           <div id="panorama-box"
                onmousedown="startPan(event)" onmousemove="doPan(event)" onmouseup="endPan()" onmouseleave="endPan()"
                ontouchstart="startPan(event)" ontouchmove="doPan(event)" ontouchend="endPan()"
-               class="panorama-viewer relative h-64 sm:h-72 w-full bg-stone-800 select-none flex items-end"
+               class="panorama-viewer relative h-64 sm:h-72 xl:h-80 w-full bg-stone-800 select-none flex items-end"
                style="background-position: 50% 50%;">
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/25 pointer-events-none"></div>
             
@@ -720,10 +731,10 @@
               <label class="block text-xs font-bold text-stone-700 mb-1">Veng Awmna *</label>
               <select id="zk-veng" onchange="updateZualKoPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
                 <option value="Venglai">Venglai</option>
-                <option value="Vengthar">Vengchhak</option>
-                <option value="Bazar Veng">Hmar Veng</option>
+                <option value="Vengthar">Vengthar</option>
+                <option value="Bazar Veng">Bazar Veng</option>
                 <option value="Biak In Kawn">Biak In Kawn</option>
-                <option value="Field Veng">Khurpui veng</option>
+                <option value="Field Veng">Field Veng</option>
               </select>
             </div>
           </div>
@@ -953,7 +964,7 @@
           </div>
           <span id="pending-admin-count" class="text-xs font-bold bg-rose-100 text-rose-800 px-3 py-1 rounded-full">0 Dilna</span>
         </div>
-        <div id="pending-admins-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div id="pending-admins-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
       </div>
 
       <!-- Super Admin & Approved Khawtlang Admins: Pending User / In Neitu Requests -->
@@ -965,7 +976,7 @@
           </div>
           <span id="pending-user-count" class="text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full">0 Dilna</span>
         </div>
-        <div id="pending-users-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div id="pending-users-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
       </div>
 
       <!-- Active Approved Accounts Management (Demote Admin / Delete Account) -->
@@ -976,7 +987,7 @@
             <p class="text-xs text-stone-600 mt-0.5">Khawtlang hruaitu an inthlak hunah Super Admin in Admin hlui nihna a hlip (In Neitu-ah dah) emaw account a paih thei.</p>
           </div>
         </div>
-        <div id="approved-accounts-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="approved-accounts-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
       </div>
     </section>
 
@@ -985,7 +996,7 @@
   <!-- Footer -->
   <footer class="bg-forestDeep text-emerald-100 mt-16">
     <div class="puan-border"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="fluid-container py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
       <div>
         <h4 class="font-serif text-xl font-bold text-amber-200">CHAWILUNG KHUA</h4>
         <p class="text-xs text-emerald-200 mt-2 leading-relaxed">
@@ -1104,10 +1115,10 @@
             <label class="block text-xs font-bold text-stone-700 mb-1">Veng Awmna *</label>
             <select id="reg-veng" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
               <option value="Venglai">Venglai</option>
-              <option value="Vengthar">Vengchhak</option>
-              <option value="Bazar Veng">Hmar Veng</option>
+              <option value="Vengthar">Vengthar</option>
+              <option value="Bazar Veng">Bazar Veng</option>
               <option value="Biak In Kawn">Biak In Kawn</option>
-              <option value="Field Veng">Khurpui Veng</option>
+              <option value="Field Veng">Field Veng</option>
             </select>
           </div>
 
@@ -1430,6 +1441,15 @@
     let firebaseUser = null;
     let useCloudSync = false;
 
+    function updateFirebaseIndicator(connected, titleMsg) {
+      const dot = document.getElementById('sync-status-dot');
+      if (!dot) return;
+      dot.className = connected
+        ? 'inline-block w-2 h-2 rounded-full bg-emerald-400'
+        : 'inline-block w-2 h-2 rounded-full bg-rose-400';
+      dot.title = titleMsg;
+    }
+
     async function initFirebaseStorage() {
       try {
         const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
@@ -1448,9 +1468,11 @@
           firebaseUser = cred.user;
         }
         useCloudSync = true;
+        updateFirebaseIndicator(true, 'Firebase Cloud Database Connected');
         setupRealtimeListeners();
       } catch (err) {
         useCloudSync = false;
+        updateFirebaseIndicator(false, 'Firebase Console > Authentication > Anonymous Enable a ngai');
       }
     }
 
@@ -1916,7 +1938,7 @@
         desigWrap.classList.add('hidden');
         desigInput.required = false;
         notice.className = 'bg-amber-50 border border-amber-200 p-3 rounded-xl text-[11px] text-amber-950 leading-relaxed';
-        notice.innerHTML = '<strong>🏡 User / In Neitu Account Dilna:</strong> I dilna hi <strong>Khawtlang Hruaitute (Admin)</strong> ten an enfiah ang a, an approve hnuah i account i login thei ang.';
+        notice.innerHTML = '<strong>🏡 User / In Neitu Account Dilna:</strong> I dilna hi <strong>Khawtlang Hruaitute (Admin)</strong> ten an enfiah ang a, an approve hunah i account i login thei ang.';
       }
     }
 
@@ -2761,7 +2783,7 @@
       const grid = document.getElementById('home-leaders-grid');
       if (!grid) return;
       const list = orgFilter === 'ALL'
-        ? window.communityLeaders.slice(0, 8)
+        ? window.communityLeaders.slice(0, 10)
         : window.communityLeaders.filter(l => l.org === orgFilter);
       grid.innerHTML = list.map(leaderCardHtml).join('');
     };
@@ -2791,7 +2813,7 @@
         return `
           <div class="space-y-4">
             <h3 class="font-serif text-xl font-bold text-forestDeep border-b border-stone-200 pb-2">${g.label}</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-5">
               ${members.length ? members.map(leaderCardHtml).join('') : '<p class="text-xs text-stone-500">Hruaitu dah luh mek a ni.</p>'}
             </div>
           </div>
@@ -3182,7 +3204,7 @@
         chatBox.innerHTML = `
           <div class="flex items-start gap-3">
             <div class="w-9 h-9 rounded-full bg-forestDeep text-white flex items-center justify-center shrink-0 font-bold text-sm">🩺</div>
-            <div class="bg-white border border-stone-200 rounded-2xl rounded-tl-none p-4 text-sm text-stone-800 shadow-sm max-w-xl leading-relaxed">
+            <div class="bg-white border border-stone-200 rounded-2xl rounded-tl-none p-4 text-sm text-stone-800 shadow-sm max-w-3xl leading-relaxed">
               <p class="font-bold text-forestDeep mb-1">Chibai! Chawilung AI Doctor ka ni e.</p>
               <p>I natna leh harsatna neih te Mizo tawngin min hrilh rawh le. I taksa pem/bawl emaw damdawi thlalak pawh a hnuaia <strong>Thlalak Upload</strong> button hmang hian i rawn thawn thei a. Dawt phuah chawp lovin i natna awmzia, damdawi ei tur chi leh a ei dan tur (dosage) felfai takin ka lo hrilhfiah ang che.</p>
             </div>
@@ -3216,7 +3238,7 @@
           chatBox.innerHTML = `
             <div class="flex items-start gap-3">
               <div class="w-9 h-9 rounded-full bg-goldAccent text-stone-950 flex items-center justify-center shrink-0 font-bold text-sm">🌾</div>
-              <div class="bg-white border border-stone-200 rounded-2xl rounded-tl-none p-4 text-sm text-stone-800 shadow-sm max-w-2xl leading-relaxed space-y-2">
+              <div class="bg-white border border-stone-200 rounded-2xl rounded-tl-none p-4 text-sm text-stone-800 shadow-sm max-w-3xl leading-relaxed space-y-2">
                 <p class="font-bold text-forestDeep">Chibai Kut Hnathawktu! Chawilung AI Huan & Thlai Enkawltu Mithiam ka ni e.</p>
                 <p>Thlai chin dan, thei huan (serthlum, lakhuihthei, balhla, passion fruit, dragon fruit), sawhthing, aieng, antam leh buh enkawl dan zawng zawng i duh duh min zawt thei a ni.</p>
                 <p class="text-xs bg-emerald-50 text-emerald-900 p-2.5 rounded-xl border border-emerald-200">
@@ -3246,7 +3268,7 @@
           chatBox.innerHTML = `
             <div class="flex items-start gap-3">
               <div class="w-9 h-9 rounded-full bg-goldAccent text-stone-950 flex items-center justify-center shrink-0 font-bold text-sm">🐖</div>
-              <div class="bg-white border border-stone-200 rounded-2xl rounded-tl-none p-4 text-sm text-stone-800 shadow-sm max-w-2xl leading-relaxed">
+              <div class="bg-white border border-stone-200 rounded-2xl rounded-tl-none p-4 text-sm text-stone-800 shadow-sm max-w-3xl leading-relaxed">
                 <p class="font-bold text-forestDeep mb-1">Chibai Ran Vulhtu! AI Livestock Mithiam ka ni e.</p>
                 <p>Vawk, Ar, Bawng leh Kel vulh dan, chaw siam dan, vaccine pek hun leh ran hrisel lohna thlalak te rawn upload la, Mizo tawng felfai takin ka lo hrilhfiah ang che.</p>
               </div>
@@ -3293,7 +3315,7 @@
       const userBubble = document.createElement('div');
       userBubble.className = 'flex justify-end';
       userBubble.innerHTML = `
-        <div class="bg-forestDeep text-white rounded-2xl rounded-tr-none p-4 text-sm max-w-md shadow space-y-2">
+        <div class="bg-forestDeep text-white rounded-2xl rounded-tr-none p-4 text-sm max-w-xl shadow space-y-2">
           ${imgDataCopy ? `<img src="${previewSrc}" class="w-48 h-36 object-cover rounded-xl border border-emerald-500" />` : ''}
           <p>${userText || 'He thlalak hi min lo en sak rawh.'}</p>
         </div>
@@ -3365,7 +3387,7 @@ CRITICAL RULES:
       aiBubble.className = 'flex items-start gap-3';
       aiBubble.innerHTML = `
         <div class="w-9 h-9 rounded-full ${currentAiMode === 'doctor' ? 'bg-forestDeep text-white' : 'bg-goldAccent text-stone-950'} flex items-center justify-center shrink-0 text-sm">${currentAiMode === 'doctor' ? '🩺' : (currentFarmerSubMode === 'livestock' ? '🐖' : '🌾')}</div>
-        <div class="bg-white border border-stone-200 rounded-2xl rounded-tl-none p-4 text-sm text-stone-800 shadow-sm max-w-2xl leading-relaxed whitespace-pre-line">
+        <div class="bg-white border border-stone-200 rounded-2xl rounded-tl-none p-4 text-sm text-stone-800 shadow-sm max-w-3xl leading-relaxed whitespace-pre-line">
           ${formatMarkdownLite(replyText)}
         </div>
       `;
@@ -3380,21 +3402,19 @@ CRITICAL RULES:
     }
 
     async function callGeminiWithBackoff(parts, systemInstruction) {
-      // Google AI Studio Gemini API Key (AIzaSy... emaw AQ.Ab8RN6... pawm ve ve a ni)
       const apiKey = "AQ.Ab8RN6KY4iGLghnHrG6a837aYKB5Hecvq4cPhQo6s948-wPGIA";
 
       if (!apiKey || (!apiKey.startsWith('AIza') && !apiKey.startsWith('AQ.'))) {
         return '**⚠️ Gemini API Key Dah A Ngai:**\n\n`index.html` chhunga `callGeminiWithBackoff` function-ah Google AI Studio (`aistudio.google.com/apikey`) atanga lak API key kha dah rawh le.';
       }
 
-      // Google-in a recommend thar ber gemini-3.5-flash-lite (fallback model te nen)
-      const models = ['gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite'];
+      const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-3.5-flash-lite'];
       const payload = {
         contents: [{ role: 'user', parts }],
         systemInstruction: { parts: [{ text: systemInstruction }] }
       };
 
-      const delays = [1000, 2000, 4000];
+      const delays = [800, 1600];
       let lastErrorDetail = '';
 
       for (const modelName of models) {
@@ -3410,8 +3430,8 @@ CRITICAL RULES:
               const errJson = await response.json().catch(() => ({}));
               const apiMsg = errJson?.error?.message || `HTTP ${response.status}`;
               lastErrorDetail = `${response.status}: ${apiMsg}`;
-              if (response.status === 404 || response.status === 400 || response.status === 403) {
-                break; // Model dangah pakai nghal
+              if ([400, 403, 404, 503].includes(response.status)) {
+                break;
               }
               throw new Error(lastErrorDetail);
             }
@@ -3426,7 +3446,7 @@ CRITICAL RULES:
         }
       }
 
-      return `**⚠️ AI Connection Harsatna (${lastErrorDetail}):**\n\n• **403 / Referrer Blocked** a tih chuan Google Cloud Console > Credentials-ah i API key **Website restrictions** kha **None** ah dah la.\n• **400 / API key not valid** a tih chuan aistudio.google.com/apikey atanga API key thar siam la index.html chhunga callGeminiWithBackoff-ah dah lut rawh.`;
+      return `**⚠️ AI Server Buai Lawk (${lastErrorDetail}):**\n\nKhawngaihin second tlem te hnuah thawn nawn leh chhin teh (Google AI server a tawt lawk a ni).`;
     }
 
     // ==================== CHHUNGKAW INTHLAHCHHAWNDAN & IN UPLOAD ====================
